@@ -228,8 +228,103 @@
       font-size: 0.8rem;
     }
 
+    .artimano-pipeline {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.1rem 0 1.35rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(0, 100, 150, 0.16);
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(224, 242, 254, 0.62), rgba(245, 243, 255, 0.72));
+      color: #173c52;
+      text-align: center;
+    }
+
+    .artimano-pipeline-step {
+      font-weight: 900;
+    }
+
+    .artimano-pipeline-step span {
+      display: block;
+      margin-top: 0.15rem;
+      color: #64748b;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .artimano-pipeline-arrow {
+      color: #9f1239;
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .artimano-video-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.85rem;
+    }
+
+    .artimano-card {
+      grid-column: span 2;
+      min-width: 0;
+    }
+
+    .artimano-video-grid.downstream .artimano-card:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+
+    .artimano-video-grid.downstream .artimano-card:nth-child(5) {
+      grid-column: 4 / span 2;
+    }
+
+    .artimano-card .video-tile {
+      height: 100%;
+    }
+
+    .artimano-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .artimano-subsection-title {
+      margin-top: 1.15rem;
+      margin-bottom: 0.35rem;
+      color: #12384d;
+      font-size: 1.08rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
     @media (max-width: 900px) {
       .tacbpm-card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .artimano-pipeline {
+        grid-template-columns: 1fr;
+      }
+
+      .artimano-pipeline-arrow {
+        transform: rotate(90deg);
+      }
+
+      .artimano-video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .artimano-card,
+      .artimano-video-grid.downstream .artimano-card:nth-child(4),
+      .artimano-video-grid.downstream .artimano-card:nth-child(5) {
+        grid-column: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .artimano-video-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -244,6 +339,7 @@
       <a href="#overview">Overview</a>
       <a href="#prior-gallery">Prior</a>
       <a href="#downstream-gallery">Downstream</a>
+      <a href="#artimano-gallery">Cross-Hand</a>
       <a href="#axis-gallery">Axis Control</a>
       <a href="#real-comparison-gallery">Real Comparisons</a>
       <a href="#arm-hand-gallery">Arm-Hand</a>
@@ -431,7 +527,7 @@
       <h2 class="title is-3 has-text-centered" style="color: #006496;font-weight: bolder;">Qualitative Demonstrations</h2>
       <div class="content has-text-justified">
         <p>
-          The gallery is organized as a reviewer-facing stress test of the same learned interface: TacBPM first distills reusable tactile contact behavior, then reuses it for <strong class="highlight-challenge">harder object geometries</strong>, <strong class="highlight-challenge">signed-axis commands</strong>, <strong class="highlight-transfer">successful sim-to-real transfer</strong>, and finally a larger arm-hand embodiment that must acquire, lift, transport, and reorient a tool.
+          The gallery is organized as a reviewer-facing stress test of the same learned interface: TacBPM first distills reusable tactile contact behavior, then reuses it for <strong class="highlight-challenge">harder object geometries</strong>, <strong class="highlight-transfer">cross-hand transfer to Arti-Mano</strong>, <strong class="highlight-challenge">signed-axis commands</strong>, <strong class="highlight-transfer">successful sim-to-real transfer</strong>, and finally a larger arm-hand embodiment that must acquire, lift, transport, and reorient a tool.
         </p>
       </div>
 
@@ -545,6 +641,109 @@
           </div>
         </div>
       </div>
+      </div>
+
+      <div class="gallery-stage" id="artimano-gallery">
+        <h3 class="title is-4 gallery-stage-title">Cross-Hand Transfer to Arti-Mano</h3>
+        <p class="gallery-stage-note">
+          To test whether TacBPM's training-and-reuse mechanism transfers across hand morphologies, we retrain it for the fixed-wrist 22-DoF Arti-Mano hand. Its stable multi-finger grasp workspace is smaller than SharpaWave's, so the Arti-Mano teacher set uses the three reliable sphere scales 0.4, 0.6, and 0.8. We distill these teachers into one tactile prior and decoder, then reuse the interface on five objects selected to vary in size, aspect ratio, curvature, and contact geometry. Matched raw-action policies trained from scratch did not converge on these five objects.
+        </p>
+
+        <div class="artimano-pipeline" aria-label="Three Arti-Mano sphere specialists are distilled into a tactile prior and decoder, then reused on five downstream objects.">
+          <div class="artimano-pipeline-step">Three sphere specialists<span>scales 0.4, 0.6, and 0.8</span></div>
+          <div class="artimano-pipeline-arrow" aria-hidden="true">&rarr;</div>
+          <div class="artimano-pipeline-step">Arti-Mano tactile prior + decoder<span>embodiment-specific distillation</span></div>
+          <div class="artimano-pipeline-arrow" aria-hidden="true">&rarr;</div>
+          <div class="artimano-pipeline-step">Five downstream objects<span>prior reuse for complex reorientation</span></div>
+        </div>
+
+        <h4 class="artimano-subsection-title">Arti-Mano sphere specialists</h4>
+        <div class="artimano-video-grid teachers">
+          <div class="artimano-card">
+            <div class="video-tile">
+              <video autoplay muted loop playsinline preload="none" aria-label="Arti-Mano sphere specialist at scale 0.4">
+                <source data-src="./static/videos/tacbfp/sim/artimano/mano_sphere04_3goals_real_time.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <h4>Sphere 0.4</h4>
+              <p class="video-caption-detail">The smallest teacher covers compact grasps inside the reliable Arti-Mano workspace.</p>
+            </div>
+          </div>
+          <div class="artimano-card">
+            <div class="video-tile">
+              <video autoplay muted loop playsinline preload="none" aria-label="Arti-Mano sphere specialist at scale 0.6">
+                <source data-src="./static/videos/tacbfp/sim/artimano/mano_sphere06_3goals_real_time.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <h4>Sphere 0.6</h4>
+              <p class="video-caption-detail">The middle scale supplies a distinct aperture and rolling-contact regime for distillation.</p>
+            </div>
+          </div>
+          <div class="artimano-card">
+            <div class="video-tile">
+              <video autoplay muted loop playsinline preload="none" aria-label="Arti-Mano sphere specialist at scale 0.8">
+                <source data-src="./static/videos/tacbfp/sim/artimano/mano_sphere08_3goals_real_time.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <h4>Sphere 0.8</h4>
+              <p class="video-caption-detail">The largest reliable teacher approaches the upper grasp range used for this hand.</p>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="artimano-subsection-title">Prior reuse on complex objects</h4>
+        <div class="artimano-video-grid downstream">
+          <div class="artimano-card">
+            <div class="video-tile">
+              <video autoplay muted loop playsinline preload="none" aria-label="Arti-Mano downstream reorientation of block 03">
+                <source data-src="./static/videos/tacbfp/sim/artimano/mano_block03_5goals_real_time.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <h4>block_03</h4>
+              <p class="video-caption-detail">The reused prior supports five consecutive goals on a faceted block with changing edge contacts.</p>
+            </div>
+          </div>
+          <div class="artimano-card">
+            <div class="video-tile">
+              <video autoplay muted loop playsinline preload="none" aria-label="Arti-Mano downstream reorientation of block 05">
+                <source data-src="./static/videos/tacbfp/sim/artimano/mano_block05_3goals_real_time.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <h4>block_05</h4>
+              <p class="video-caption-detail">Three consecutive goals test the same interface on a second block geometry with different support contacts.</p>
+            </div>
+          </div>
+          <div class="artimano-card">
+            <div class="video-tile">
+              <video autoplay muted loop playsinline preload="none" aria-label="Arti-Mano downstream reorientation of bottle 01">
+                <source data-src="./static/videos/tacbfp/sim/artimano/mano_bottle01_3goals_real_time.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <h4>bottle_01</h4>
+              <p class="video-caption-detail">The elongated bottle changes curvature and load distribution relative to the sphere teachers.</p>
+            </div>
+          </div>
+          <div class="artimano-card">
+            <div class="video-tile">
+              <video autoplay muted loop playsinline preload="none" aria-label="Arti-Mano downstream reorientation of fruit 02">
+                <source data-src="./static/videos/tacbfp/sim/artimano/mano_fruit02_3goals_real_time.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <h4>fruit_02</h4>
+              <p class="video-caption-detail">The rounded irregular shape tests reuse beyond the scale-only variation seen by the teachers.</p>
+            </div>
+          </div>
+          <div class="artimano-card">
+            <div class="video-tile">
+              <video autoplay muted loop playsinline preload="none" aria-label="Arti-Mano downstream reorientation of trash can 02">
+                <source data-src="./static/videos/tacbfp/sim/artimano/mano_trashcan02_3goals_real_time.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <h4>trash_can_02</h4>
+              <p class="video-caption-detail">The broader container-like object changes both local contact geometry and grasp aperture.</p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="gallery-stage" id="axis-gallery">
