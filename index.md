@@ -31,14 +31,15 @@ Overview timeline:
 [2.5-6.5 s](#) multi-scale tactile prior,
 [6.5-12.5 s](#) residual latent downstream reuse,
 [12.5-17.2 s](#) multi-object rotation,
-[17.2-29.2 s](#) continuous axis control in simulation,
-[29.2-37.2 s](#) successful sim-to-real axis control,
-[37.2-42.2 s](#) single-axis multiface comparisons,
-[42.2-46.2 s](#) challenging +z tennis comparisons,
-[46.2-54.2 s](#) arm-hand consecutive-goal transfer,
-[54.2-59.2 s](#) arm-hand held-out tool transfer,
-[59.2-64.2 s](#) successful real arm-hand transfer,
-[64.2-66.7 s](#) takeaway.
+[17.2-22.2 s](#) Arti-Mano cross-hand validation,
+[22.2-34.2 s](#) continuous axis control in simulation,
+[34.2-42.2 s](#) successful sim-to-real axis control,
+[42.2-47.2 s](#) single-axis multiface comparisons,
+[47.2-51.2 s](#) challenging +z tennis comparisons,
+[51.2-59.2 s](#) arm-hand consecutive-goal transfer,
+[59.2-64.2 s](#) arm-hand held-out tool transfer,
+[64.2-69.2 s](#) successful real arm-hand transfer,
+[69.2-71.7 s](#) takeaway.
 For compact presentation, some clips are played back faster than real time.
 
 ## TL;DR

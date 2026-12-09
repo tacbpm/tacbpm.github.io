@@ -40,6 +40,7 @@ METHOD_LABEL_COLORS = {
     "TacBPM": "0x006496@0.86",
     "No tactile": "0xd95f02@0.86",
     "From scratch": "0x9f1239@0.86",
+    "Teacher": "0x1e6091@0.86",
 }
 
 
@@ -93,6 +94,23 @@ TIMELINE: list[ClipSpec | GridSpec] = [
         speed=3.0,
         start_frac=0.12,
         x_focus=0.15,
+    ),
+    GridSpec(
+        clips=(
+            ClipSpec("sim/artimano/mano_sphere04_3goals_real_time.mp4", "Teacher s=0.4", 5.0, speed=4.0, start_frac=0.0, x_focus=0.50),
+            ClipSpec("sim/artimano/mano_sphere06_3goals_real_time.mp4", "Teacher s=0.6", 5.0, speed=0.65, start_frac=0.0, x_focus=0.50),
+            ClipSpec("sim/artimano/mano_sphere08_3goals_real_time.mp4", "Teacher s=0.8", 5.0, speed=0.78, start_frac=0.0, x_focus=0.50),
+            ClipSpec("sim/artimano/mano_block03_5goals_real_time.mp4", "block_03", 5.0, speed=0.90, start_frac=0.0, x_focus=0.50),
+            ClipSpec("sim/artimano/mano_block05_3goals_real_time.mp4", "block_05", 5.0, speed=1.60, start_frac=0.0, x_focus=0.50),
+            ClipSpec("sim/artimano/mano_bottle01_3goals_real_time.mp4", "bottle_01", 5.0, speed=1.90, start_frac=0.0, x_focus=0.50),
+            ClipSpec("sim/artimano/mano_fruit02_3goals_real_time.mp4", "fruit_02", 5.0, speed=1.32, start_frac=0.0, x_focus=0.50),
+            ClipSpec("sim/artimano/mano_trashcan02_3goals_real_time.mp4", "trash_can_02", 5.0, speed=0.52, start_frac=0.0, x_focus=0.50),
+        ),
+        caption="Cross-hand transfer | Arti-Mano 22-DoF hand validation",
+        subcaption="Three workspace-matched sphere teachers (0.4, 0.6, 0.8) distill a prior reused on five diverse objects",
+        seconds=5.0,
+        rows=2,
+        cols=4,
     ),
     GridSpec(
         clips=(
